@@ -1,0 +1,170 @@
+{
+  "info": {
+    "name": "DevTrack API",
+    "description": "Postman collection for testing DevTrack MERN REST APIs. Set baseUrl and token variables before testing protected endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "projectId", "value": "" },
+    { "key": "taskId", "value": "" },
+    { "key": "bugId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health", "auth": { "type": "noauth" } }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dev User\",\n  \"email\": \"dev@devtrack.local\",\n  \"password\": \"Password123!\",\n  \"jobTitle\": \"Full Stack Developer\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@devtrack.local\",\n  \"password\": \"replace_with_admin_password\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        { "name": "GET /auth/me", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" } },
+        { "name": "POST /auth/logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        { "name": "GET /users", "request": { "method": "GET", "url": "{{baseUrl}}/users?page=1&limit=20" } },
+        { "name": "GET /users/:id", "request": { "method": "GET", "url": "{{baseUrl}}/users/{{userId}}" } },
+        {
+          "name": "PATCH /users/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"role\": \"Project Manager\"\n}" },
+            "url": "{{baseUrl}}/users/{{userId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "POST /projects",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectKey\": \"DTK\",\n  \"name\": \"DevTrack Platform\",\n  \"description\": \"Internship assessment project\",\n  \"status\": \"Active\",\n  \"startDate\": \"2026-12-20\",\n  \"endDate\": \"2027-01-31\",\n  \"members\": []\n}"
+            },
+            "url": "{{baseUrl}}/projects"
+          }
+        },
+        { "name": "GET /projects", "request": { "method": "GET", "url": "{{baseUrl}}/projects?page=1&limit=10" } },
+        { "name": "GET /projects/:id", "request": { "method": "GET", "url": "{{baseUrl}}/projects/{{projectId}}" } },
+        { "name": "DELETE /projects/:id", "request": { "method": "DELETE", "url": "{{baseUrl}}/projects/{{projectId}}" } }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "POST /tasks",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project\": \"{{projectId}}\",\n  \"title\": \"Build authentication API\",\n  \"description\": \"Implement JWT login and RBAC middleware\",\n  \"priority\": \"High\",\n  \"dueDate\": \"2027-01-10\",\n  \"assignee\": \"{{userId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/tasks"
+          }
+        },
+        { "name": "GET /tasks", "request": { "method": "GET", "url": "{{baseUrl}}/tasks?sortBy=dueDate&order=asc" } },
+        { "name": "GET /tasks/:id", "request": { "method": "GET", "url": "{{baseUrl}}/tasks/{{taskId}}" } },
+        {
+          "name": "PATCH /tasks/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"In Progress\",\n  \"progress\": 50\n}" },
+            "url": "{{baseUrl}}/tasks/{{taskId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bugs",
+      "item": [
+        {
+          "name": "POST /bugs",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project\": \"{{projectId}}\",\n  \"title\": \"Search debounce skips last keystroke\",\n  \"description\": \"Steps to reproduce: type fast in tasks search bar.\",\n  \"severity\": \"Medium\"\n}"
+            },
+            "url": "{{baseUrl}}/bugs"
+          }
+        },
+        { "name": "GET /bugs", "request": { "method": "GET", "url": "{{baseUrl}}/bugs?page=1&limit=10" } },
+        {
+          "name": "PATCH /bugs/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Resolved\",\n  \"resolutionNotes\": \"Cleared timeout cleanly in cleanup function.\"\n}" },
+            "url": "{{baseUrl}}/bugs/{{bugId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments, Activities & Dashboard",
+      "item": [
+        {
+          "name": "POST /comments",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"task\": \"{{taskId}}\",\n  \"content\": \"Ready for code review.\"\n}" },
+            "url": "{{baseUrl}}/comments"
+          }
+        },
+        { "name": "GET /comments/:taskId", "request": { "method": "GET", "url": "{{baseUrl}}/comments/{{taskId}}" } },
+        { "name": "GET /activities", "request": { "method": "GET", "url": "{{baseUrl}}/activities?page=1&limit=20" } },
+        { "name": "GET /dashboard/summary", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/summary" } }
+      ]
+    }
+  ]
+}
